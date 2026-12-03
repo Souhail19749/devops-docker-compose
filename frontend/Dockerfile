@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN sed -i 's#http://localhost:8080#/api#' src/app/services/*.service.ts
+RUN grep -rl 'http://localhost:8080' src | xargs -r sed -i 's#http://localhost:8080#/api#g'
 RUN npm run build
 
 FROM nginx:alpine
