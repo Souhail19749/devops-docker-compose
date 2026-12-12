@@ -10,7 +10,7 @@ pipeline {
             steps { checkout scm }
         }
         stage('Docker Build') {
-            steps { sh 'docker compose build' }
+            steps { sh 'docker compose build' } 
         }
         stage('Docker Push') {
             steps {
